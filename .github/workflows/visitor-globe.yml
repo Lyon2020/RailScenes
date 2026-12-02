@@ -1,0 +1,52 @@
+name: Refresh visitor globe
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/visitor-globe.yml'
+      - 'tools/update_visitor_globe.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: visitor-globe-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            tools
+            data
+      - name: Fetch country totals and update the data branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp tools/update_visitor_globe.py "$RUNNER_TEMP/update_visitor_globe.py"
+          curl --fail --silent --show-error --location --retry 2 --max-time 30 \
+            https://s01.flagcounter.com/gmap/4JDJ/ -o "$RUNNER_TEMP/visitor-map.html"
+
+          remote_ref=$(git ls-remote --heads origin refs/heads/visitor-data)
+          if [[ -n "$remote_ref" ]]; then
+            git fetch --depth=1 origin refs/heads/visitor-data
+            git switch -c visitor-data FETCH_HEAD
+          else
+            git switch --orphan visitor-data
+          fi
+          python3 "$RUNNER_TEMP/update_visitor_globe.py" "$RUNNER_TEMP/visitor-map.html" data/visitor-globe.json
+          git add -- data/visitor-globe.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Refresh visitor country totals'
+          git push origin HEAD:refs/heads/visitor-data
