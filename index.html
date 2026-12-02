@@ -7,7 +7,7 @@
 <meta property="og:description" content="Explore railway scenes through pixels, objects, and voxels. Three perception tasks, two operating lines, 11,445 camera–LiDAR samples.">
 <meta property="og:image" content="https://Lyon2020.github.io/RailScenes/assets/figures/overview.webp">
 <meta property="og:url" content="https://Lyon2020.github.io/RailScenes/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=visitor-map"><link rel="stylesheet" href="showcase.css?v=rollback-c759"><script src="app.js?v=rollback-c759" defer></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=visitor-globe1"><link rel="stylesheet" href="showcase.css?v=rollback-c759"><script src="app.js?v=rollback-c759" defer></script>
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="nav-wrap">
@@ -107,12 +107,34 @@
   <section class="container visitor-stats" id="visitor-statistics" aria-labelledby="visitor-title">
     <div class="visitor-copy">
       <h2 id="visitor-title">Site visitors</h2>
-      <p>Each flag marks a country or region where someone visited RailScenes. Locations are estimated from visitor IP addresses.</p>
-      <a class="visitor-details" href="https://s01.flagcounter.com/countries/4JDJ/">Visitor counts by country or region <span aria-hidden="true">&rarr;</span></a>
+      <p>Explore where people visit RailScenes from. Each light marks a country or region, estimated from visitor IP addresses.</p>
+      <dl class="globe-totals" hidden>
+        <div><dt>Visitors</dt><dd id="globe-visitors"></dd></div>
+        <div><dt>Countries / regions</dt><dd id="globe-countries"></dd></div>
+      </dl>
+      <div class="globe-location" hidden>
+        <label for="globe-country">Show on globe</label>
+        <select id="globe-country"></select>
+      </div>
+      <div class="visitor-links">
+        <a class="visitor-details" href="https://s01.flagcounter.com/countries/4JDJ/">Country statistics</a>
+        <a href="https://s01.flagcounter.com/more/4JDJ/"><img class="visitor-counter" src="https://s01.flagcounter.com/mini/4JDJ/bg_153D36/txt_F5F9F7/border_64877F/flags_0/" alt="RailScenes page views on Flag Counter" referrerpolicy="no-referrer" fetchpriority="low"></a>
+      </div>
+      <small class="visitor-updated" id="globe-updated"></small>
     </div>
-    <a class="visitor-map" href="https://s01.flagcounter.com/gmap/4JDJ/" aria-label="Explore the world map and visitor counts by country or region">
-      <img src="https://s01.flagcounter.com/map/4JDJ/size_m/txt_203D36/border_D9E3DD/pageviews_1/viewers_0/flags_1/" width="600" height="291" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" alt="World map showing visitor countries and regions, with the total number of page views below the map">
-    </a>
+    <figure class="globe-panel">
+      <div class="globe-stage">
+        <canvas id="visitor-globe" width="600" height="440" tabindex="0" role="group" aria-label="Interactive visitor globe" aria-describedby="globe-help">Visitor totals for each country are available from Country statistics.</canvas>
+        <span id="globe-fallback" hidden>See country statistics for visitor locations.</span>
+      </div>
+      <figcaption class="globe-caption">
+        <span id="globe-help">Drag or use arrow keys to rotate</span>
+        <button type="button" id="globe-spin" hidden>Pause rotation</button>
+        <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">Imagery: NASA Blue Marble</a>
+      </figcaption>
+      <noscript><p>Enable JavaScript to rotate the globe, or open Country statistics to see all visitor locations.</p></noscript>
+    </figure>
   </section>
 </footer>
+<script src="visitor-globe.js?v=1" defer></script>
 </body></html>
