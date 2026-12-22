@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-20T13:24:52Z",
+  "updatedAt": "2026-12-22T16:50:54Z",
   "countries": [
     {
       "name": "China",
       "lat": 32.0,
       "lon": 105.0,
-      "visitors": 8
+      "visitors": 9
     },
     {
       "name": "United States",
